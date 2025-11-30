@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plans de Pricing</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f5f5f5;
+        padding: 20px;
+        min-height: 100vh;
+      }
+
+      .pricing-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+        align-items: stretch;
+      }
+
+      .pricing {
+        width: 300px;
+        min-height: 450px;
+        background-color: #fff;
+        box-shadow: 0 0 10px #ccc;
+        padding: 20px;
+        text-align: left;
+        border-radius: 8px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .pricing:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+      }
+
+      .title {
+        font-size: 22px;
+        font-weight: bold;
+        margin-bottom: 10px;
+        word-wrap: break-word;
+        min-height: 30px;
+      }
+
+      .price {
+        font-size: 18px;
+        color: green;
+        margin-bottom: 15px;
+        word-wrap: break-word;
+        min-height: 25px;
+      }
+
+      .features {
+        list-style: none;
+        padding-left: 0;
+        margin-bottom: 20px;
+        flex-grow: 1;
+        min-height: 200px;
+      }
+
+      .features li {
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        word-wrap: break-word;
+      }
+
+      .features li:last-child {
+        border-bottom: none;
+      }
+
+      .btn {
+        background: blue;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        margin-top: auto;
+        width: 100%;
+        font-size: 16px;
+        transition: background 0.3s ease;
+        white-space: nowrap;
+        min-height: 45px;
+      }
+
+      .btn:hover {
+        background: darkblue;
+      }
+
+      .btn:active {
+        transform: scale(0.98);
+      }
+
+      .btn:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+      }
+
+      /* Media Queries pour le responsive */
+      @media (max-width: 768px) {
+        body {
+          padding: 15px;
+        }
+
+        .pricing-container {
+          gap: 15px;
+        }
+
+        .pricing {
+          width: 100%;
+          max-width: 100%;
+          min-height: 400px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        body {
+          padding: 10px;
+        }
+
+        .pricing {
+          padding: 15px;
+          min-height: 380px;
+        }
+
+        .title {
+          font-size: 20px;
+        }
+
+        .price {
+          font-size: 16px;
+        }
+
+        .btn {
+          font-size: 14px;
+          padding: 12px 20px;
+        }
+      }
+
+      @media (min-width: 769px) and (max-width: 1024px) {
+        .pricing {
+          width: calc(50% - 10px);
+          max-width: calc(50% - 10px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="pricing-container" id="pricingContainer">
+      <!-- Les plans seront générés dynamiquement par JavaScript -->
+    </div>
+
+    <script>
+      // Configuration des plans - Facilement modifiable et extensible
+      const pricingPlans = [
+        {
+          id: "basic",
+          title: "Basic Plan",
+          price: "$9.99",
+          period: "/month",
+          features: ["1 GB Storage", "Basic Support", "All Core Features"],
+          buttonText: "Start Trial",
+          buttonAction: () => {
+            alert("Démarrage de l'essai Basic Plan!");
+            console.log("Basic Plan selected");
+          },
+        },
+        {
+          id: "pro",
+          title: "Pro Plan",
+          price: "$19.99",
+          period: "/month",
+          features: [
+            "10 GB Storage",
+            "Priority Support",
+            "All Core Features",
+            "Advanced Analytics",
+          ],
+          buttonText: "Start Trial",
+          buttonAction: () => {
+            alert("Démarrage de l'essai Pro Plan!");
+            console.log("Pro Plan selected");
+          },
+        },
+        {
+          id: "enterprise",
+          title: "Enterprise Plan",
+          price: "$49.99",
+          period: "/month",
+          features: [
+            "Unlimited Storage",
+            "24/7 Support",
+            "All Core Features",
+            "Advanced Analytics",
+            "Custom Integrations",
+          ],
+          buttonText: "Contact Sales",
+          buttonAction: () => {
+            alert("Contactez notre équipe commerciale!");
+            console.log("Enterprise Plan selected");
+          },
+        },
+      ];
+
+      // Fonction pour créer un élément de pricing
+      function createPricingCard(plan) {
+        const card = document.createElement("div");
+        card.className = "pricing";
+        card.setAttribute("data-plan-id", plan.id);
+
+        const featuresHTML = plan.features
+          .map((feature) => `<li>${feature}</li>`)
+          .join("");
+
+        card.innerHTML = `
+                <h2 class="title">${plan.title}</h2>
+                <p class="price">${plan.price} ${plan.period}</p>
+                <ul class="features">
+                    ${featuresHTML}
+                </ul>
+                <button class="btn" data-plan-id="${plan.id}">
+                    ${plan.buttonText}
+                </button>
+            `;
+
+        return card;
+      }
+
+      // Fonction pour initialiser les plans
+      function initPricingPlans() {
+        const container = document.getElementById("pricingContainer");
+
+        if (!container) {
+          console.error("Container pricingContainer introuvable");
+          return;
+        }
+
+        // Créer et ajouter chaque plan
+        pricingPlans.forEach((plan) => {
+          const card = createPricingCard(plan);
+          container.appendChild(card);
+        });
+
+        // Ajouter les event listeners aux boutons
+        container.addEventListener("click", (e) => {
+          if (e.target.classList.contains("btn")) {
+            const planId = e.target.getAttribute("data-plan-id");
+            const plan = pricingPlans.find((p) => p.id === planId);
+
+            if (plan && plan.buttonAction) {
+              plan.buttonAction();
+            }
+          }
+        });
+      }
+
+      // Initialiser quand le DOM est prêt
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initPricingPlans);
+      } else {
+        initPricingPlans();
+      }
+    </script>
+  </body>
+</html>
